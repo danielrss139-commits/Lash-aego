@@ -7,7 +7,7 @@
 @keyframes zoom{from{transform:scale(1.18);filter:blur(6px) brightness(.6)}to{transform:scale(1.04);filter:none}}@keyframes resp{to{transform:scale(1.1)}}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,16,.1),rgba(20,18,16,.5) 45%,var(--bg) 96%)}
 .hero-tx{position:relative;z-index:1;padding:0 26px 74px;text-align:center}
-.wel{font-family:Corm;letter-spacing:.35em;font-size:15px}.brand{font-family:Pin;font-weight:400;font-size:clamp(64px,21vw,120px);line-height:1.05;margin:8px 0 6px;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.wel{font-family:Corm;letter-spacing:.35em;font-size:15px}.brand{font-family:Pin;font-weight:400;font-size:clamp(64px,21vw,120px);line-height:1.05;margin:8px 0 22px;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.35)}
 .tag{font-size:10px;letter-spacing:.4em;color:var(--mu);text-transform:uppercase}
 .btn1{display:inline-block;margin-top:28px;padding:15px 34px;border:1px solid var(--cr);border-radius:40px;text-decoration:none;font-size:11px;letter-spacing:.3em;transition:background .3s,color .3s}.btn1:active,.btn1:hover{background:var(--cr);color:var(--bg)}
 .an{opacity:0;transform:translateY(22px);animation:sobe 1s var(--ease) var(--d,0s) forwards}@keyframes sobe{to{opacity:1;transform:none}}
