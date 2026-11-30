@@ -25,21 +25,41 @@
 </div>
 
 <div id="app" class="app" hidden>
-  <header class="cab"><div><p class="ola" id="ola"></p><p class="nm" id="nmEst"></p></div><a class="ver" href="./" target="_blank" rel="noopener">Ver site</a></header>
+  <header class="cab"><div><p class="ola" id="ola"></p><p class="nm" id="nmEst"></p></div><a class="rd" href="./" target="_blank" rel="noopener" aria-label="Ver site" title="Ver site"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></header>
   <main>
     <section class="tab on" id="t-agenda">
       <div class="cards" id="cards"></div>
       <div class="dstrip" id="dstrip"></div>
-      <div class="dtit"><h2 id="dtit"></h2><button class="mais" id="novo">+ Agendar</button></div>
+      <div class="dtit"><h2 id="dtit"></h2><button class="rd" id="novo" aria-label="Novo agendamento" title="Novo agendamento"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
       <div id="lista"></div>
     </section>
-    <section class="tab" id="t-servicos"><h2 class="tt">Serviços</h2><div id="servL"></div><button class="bt lin" id="addS">+ Novo serviço</button></section>
-    <section class="tab" id="t-estudio"><h2 class="tt">Seu estúdio</h2><form id="fEst" class="form"></form></section>
+    <section class="tab" id="t-agend">
+      <div class="dtit"><h2>Agendamentos</h2><button class="rd" id="novo2" aria-label="Novo agendamento" title="Novo agendamento"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+      <div class="busca"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="Buscar cliente ou serviço" autocomplete="off"></div>
+      <div class="seg" id="fAg"><button data-f="prox" class="on">Próximos</button><button data-f="pend">Sinal</button><button data-f="hist">Histórico</button><button data-f="todos">Todos</button></div>
+      <div id="agList"></div>
+    </section>
+    <section class="tab" id="t-fin">
+      <div class="dtit"><h2>Financeiro</h2></div>
+      <div class="seg" id="fPer"><button data-p="hoje">Hoje</button><button data-p="7">7 dias</button><button data-p="mes" class="on">Mês</button><button data-p="mesant">Mês passado</button></div>
+      <div id="fin"></div>
+    </section>
+    <section class="tab" id="t-servicos">
+      <h2 class="tt">Serviços</h2><div id="servL"></div><button class="bt lin" id="addS">Novo serviço</button>
+      <div class="cfg" id="cfg">
+        <p class="cfgT">Configurações</p>
+        <details><summary>Perfil do estúdio</summary><form class="form" id="fPerfil"></form></details>
+        <details><summary>Horário de atendimento</summary><form class="form" id="fHor"></form></details>
+        <details><summary>Sinal e Pix</summary><form class="form" id="fPix"></form></details>
+        <details><summary>Conta</summary><div class="form"><button class="bt lin" type="button" id="sair">Sair do painel</button><a href="#" class="lk" id="rest">Restaurar dados da demonstração</a></div></details>
+      </div>
+    </section>
   </main>
   <nav class="nav">
     <button data-t="agenda" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda</button>
+    <button data-t="agend"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>Agendamentos</button>
+    <button data-t="fin"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Financeiro</button>
     <button data-t="servicos"><svg viewBox="0 0 24 24"><path d="M2 12c3-5 7-7 10-7s7 2 10 7c-3 5-7 7-10 7s-7-2-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Serviços</button>
-    <button data-t="estudio"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 7 19.4l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 13.7H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10.3 3V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.3 2.9h.1a2 2 0 1 1 0 4h-.1z"/></svg>Estúdio</button>
   </nav>
 </div>
 <div class="modal" id="modal"><div class="folha"><button class="fx" id="fx">×</button><div id="mc"></div></div></div>
