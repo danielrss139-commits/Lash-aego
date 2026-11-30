@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lash AEGO · Site com agendamento para lash designers</title>
+<meta name="description" content="Suas clientes marcam o horário pelo celular e pagam o sinal no Pix. Você acompanha tudo num painel só seu.">
+<meta name="theme-color" content="#141210">
+<link rel="icon" href="/demo/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/demo/icons/apple-touch-icon.png">
+<meta property="og:title" content="Lash AEGO">
+<meta property="og:description" content="Site com agendamento e sinal no Pix para lash designers.">
+<meta property="og:image" content="/demo/img/og.jpg">
+<link rel="preload" href="/demo/img/lash_eye.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="/demo/base.css">
+<style>
+@font-face{font-family:Corm;src:url(/demo/fonts/CormorantGaramond.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Mont;src:url(/demo/fonts/Montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Pin;src:url(/demo/fonts/Pinyon.woff2) format("woff2");font-display:swap}
+.capa{position:relative;height:62svh;min-height:420px;max-height:640px;overflow:hidden}
+.capa div{position:absolute;inset:0;background:url(/demo/img/lash_eye.webp) center 30%/cover;animation:z 2.4s cubic-bezier(.2,.8,.2,1) both,r 14s ease-in-out 2.4s infinite alternate}
+@keyframes z{from{transform:scale(1.2);filter:blur(6px) brightness(.5)}to{transform:scale(1.04);filter:none}}@keyframes r{to{transform:scale(1.1)}}
+.capa:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,16,.2),rgba(20,18,16,.3) 50%,var(--bg))}
+main{max-width:560px;margin:-90px auto 0;padding:0 24px calc(40px + env(safe-area-inset-bottom));position:relative;z-index:1}
+.an{opacity:0;transform:translateY(20px);animation:s .9s cubic-bezier(.2,.8,.2,1) var(--d,0s) forwards}@keyframes s{to{opacity:1;transform:none}}
+.marca{font-size:11px;letter-spacing:.35em;color:var(--ou);text-transform:uppercase}
+h1{font-family:Corm;font-weight:400;font-size:42px;line-height:1.05;margin:10px 0 14px}h1 em{font-family:Pin;font-style:normal;font-size:54px;display:block;line-height:1.2}
+.lead{font-size:15px;line-height:1.65;color:var(--mu)}
+ol{list-style:none;margin:28px 0;display:grid;gap:10px}li{display:flex;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+li i{font-style:normal;font-family:Mont;font-weight:300;font-size:22px;width:26px;text-align:center}li b{display:block;font-size:14px}li span{font-size:12px;color:var(--mu)}
+.b{display:block;text-align:center;padding:17px;border-radius:40px;background:var(--cr);color:var(--bg);font-weight:600;text-decoration:none;margin-top:10px}.b.l{background:none;color:var(--cr);border:1px solid var(--line)}
+.dm{text-align:center;font-size:11px;color:var(--ou);margin-top:18px}
+</style>
+</head>
+<body>
+<div class="capa"><div></div></div>
+<main>
+  <p class="marca an" style="--d:.3s">Lash AEGO</p>
+  <h1 class="an" style="--d:.45s">Seu estúdio com<em>agenda on-line</em></h1>
+  <p class="lead an" style="--d:.6s">Suas clientes escolhem o serviço, o dia e o horário pelo celular e pagam o sinal no Pix. Você acompanha tudo num painel só seu, sem ficar presa no WhatsApp.</p>
+  <ol>
+    <li class="an" style="--d:.75s"><i>1</i><div><b>Agenda 24h</b><span>Horários livres aparecem sozinhos, sem choque</span></div></li>
+    <li class="an" style="--d:.85s"><i>2</i><div><b>Sinal no Pix</b><span>QR Code e copia e cola, menos falta e menos furo</span></div></li>
+    <li class="an" style="--d:.95s"><i>3</i><div><b>Painel da lash</b><span>Agenda do dia, sinais, serviços, preços e horários</span></div></li>
+    <li class="an" style="--d:1.05s"><i>4</i><div><b>Sua marca</b><span>Seu nome, suas fotos, seus serviços</span></div></li>
+  </ol>
+  <a class="b an" style="--d:1.15s" href="/demo/">Ver o site da cliente</a>
+  <a class="b l an" style="--d:1.25s" href="/demo/painel.html">Ver o painel da lash</a>
+  <p class="dm an" style="--d:1.35s">Demonstração: os agendamentos ficam só no seu aparelho.</p>
+</main>
+</body>
+</html>

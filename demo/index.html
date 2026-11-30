@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Atelier Bella · Lash Designer</title>
+<meta name="description" content="Extensão de cílios fio a fio e volume. Agende o seu horário on-line.">
+<meta name="theme-color" content="#141210">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest-site.json">
+<meta property="og:title" content="Atelier Bella · Lash Designer">
+<meta property="og:description" content="Agende o seu horário on-line.">
+<meta property="og:image" content="img/og.jpg">
+<link rel="preload" href="img/lash_eye.webp" as="image" fetchpriority="high">
+<link rel="preload" href="fonts/Pinyon.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="bar" aria-hidden="true"><div class="trilho"><span id="aviso1"></span><span id="aviso2"></span></div></div>
+<header class="topo" id="topo"><span class="mini" data-t="nome"></span><a href="#agendar" class="mbtn">Agendar</a></header>
+
+<section class="hero">
+  <div class="hero-img"></div>
+  <div class="hero-tx">
+    <p class="wel an" style="--d:.2s">BEM-VINDA AO</p>
+    <h1 class="brand an" style="--d:.4s" data-t="nome"></h1>
+    <p class="tag an" style="--d:.7s" data-t="titulo"></p>
+    <a class="btn1 an" style="--d:.9s" href="#agendar">AGENDAR HORÁRIO</a>
+  </div>
+  <a href="#sobre" class="seta" aria-label="Rolar"><span></span></a>
+</section>
+
+<section class="sobre" id="sobre">
+  <div class="rv"><h2 class="h" data-t="profissional"></h2><small>A SUA LASH DESIGNER</small><p data-t="bio"></p></div>
+  <div class="arch rv" style="--d:.15s"><img src="img/lash_artist.webp" alt="Lash designer" loading="lazy"></div>
+</section>
+
+<section class="ag" id="agendar">
+  <h2 class="h rv"><i>Agende</i><br>seu horário</h2>
+  <p class="lbl rv">1. Serviço</p><div class="svc" id="svc"></div>
+  <p class="lbl rv">2. Dia</p><div class="dias" id="dias"></div>
+  <p class="lbl">3. Horário</p><div class="horas" id="horas"><p class="vaz">Escolha o serviço e o dia.</p></div>
+  <p class="lbl">4. Seus dados</p>
+  <input id="nm" placeholder="Seu nome" autocomplete="name">
+  <input id="wp" placeholder="Seu WhatsApp com DDD" inputmode="tel" autocomplete="tel">
+  <div class="resumo"><p id="res">Escolha o serviço, o dia e o horário</p>
+    <button id="go" class="cta" disabled>Reservar horário</button>
+    <p class="nota" id="notasinal"></p></div>
+</section>
+
+<section class="pol" id="politica">
+  <h2 class="h rv"><i>Política</i><br>de agendamento</h2>
+  <ul id="polL"></ul>
+  <div class="gal">
+    <img class="rv" src="img/lash_closed.webp" alt="Aplicação de cílios" loading="lazy">
+    <img class="rv" style="--d:.1s" src="img/lash_eye.webp" alt="Resultado volume" loading="lazy">
+    <img class="rv" style="--d:.2s" src="img/lash_noir.webp" alt="Resultado efeito" loading="lazy">
+  </div>
+</section>
+
+<section class="cuid">
+  <h2 class="h rv"><i>Cuidados</i><br>depois da aplicação</h2>
+  <ol>
+    <li class="rv"><b>24h</b><span>Não molhe os cílios nas primeiras 24 horas.</span></li>
+    <li class="rv" style="--d:.08s"><b>Escove</b><span>Penteie os fios todo dia com a escovinha.</span></li>
+    <li class="rv" style="--d:.16s"><b>Sem óleo</b><span>Evite demaquilante e cremes oleosos nos olhos.</span></li>
+    <li class="rv" style="--d:.24s"><b>21 dias</b><span>Faça a manutenção pra manter o volume.</span></li>
+  </ol>
+</section>
+
+<section class="say">
+  <h2 class="h rv"><i>O que elas</i><br>dizem sobre nós</h2>
+  <div class="dep" id="dep"></div>
+  <div class="pts" id="pts"></div>
+</section>
+
+<footer>
+  <p class="brand f rv" data-t="nome"></p>
+  <p class="end" data-t="endereco"></p>
+  <div class="soc"><a id="ig" target="_blank" rel="noopener">Instagram</a><a id="wa2" target="_blank" rel="noopener">WhatsApp</a></div>
+  <p class="cred">Site feito com Lash AEGO</p>
+</footer>
+
+<a class="wa" id="wa" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg></a>
+
+<div class="modal" id="modal" aria-hidden="true"><div class="folha" role="dialog" aria-modal="true">
+  <button class="fx" id="fx" aria-label="Fechar">×</button>
+  <div id="mc"></div>
+</div></div>
+<div class="toast" id="toast"></div>
+<script src="db.js"></script>
+<script src="qr.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

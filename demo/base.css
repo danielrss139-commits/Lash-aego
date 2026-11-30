@@ -1,0 +1,10 @@
+@font-face{font-family:Corm;src:url(fonts/CormorantGaramond.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Mont;src:url(fonts/Montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Pin;src:url(fonts/Pinyon.woff2) format("woff2");font-display:swap}
+:root{--bg:#141210;--bg2:#1b1815;--card:#1e1b18;--line:#3a332c;--cr:#efe7dc;--mu:#cdbfae;--ou:#a8957f;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}body{background:var(--bg);color:var(--cr);font-family:Mont,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}a{color:inherit}
+input,select,textarea{font:inherit;color:inherit}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--cr);color:var(--bg);padding:13px 20px;border-radius:30px;font-size:14px;font-weight:600;z-index:99;transition:transform .4s var(--ease);max-width:90vw;text-align:center}.toast.on{transform:translate(-50%,0)}
+[hidden]{display:none!important}
