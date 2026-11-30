@@ -15,7 +15,7 @@
    ===================================================================== */
 (function (w) {
   'use strict';
-  var VERSAO = 1, LS = w.localStorage;
+  var VERSAO = 3, LS = w.localStorage;
   var K = { v: 'la_versao', est: 'la_estudio', serv: 'la_servicos', ag: 'la_agenda', seq: 'la_seq', ses: 'la_sessao' };
   function ler(k, p) { try { var v = LS.getItem(k); return v ? JSON.parse(v) : p; } catch (e) { return p; } }
   function gravar(k, v) { LS.setItem(k, JSON.stringify(v)); }
@@ -27,7 +27,8 @@
     bio: 'Há 6 anos criando olhares naturais e marcantes. Cada aplicação é feita fio a fio, no seu tempo e do jeito que combina com você.',
     aviso: 'Agenda aberta para dezembro',
     whatsapp: '5571983901535', instagram: 'atelierbella.lash', endereco: 'Rua Exemplo, 123 — Sala 2',
-    sinal: 30, chavePix: '71983901535', tipoChavePix: 'telefone', titularPix: 'Camila Santos', cidadePix: 'SALVADOR',
+    sinal: 30, chavePix: 'danielrss139@gmail.com', tipoChavePix: 'email', titularPix: 'Atelier Bella', cidadePix: 'SALVADOR',
+    pixCodigo: '', pixQrImg: '',  // copia e cola e/ou foto do QR gerados no app do banco da loja (opcional)
     tolerancia: 15, remarcacao: 24,
     // 0=Dom ... 6=Sáb ; null = fechado
     horarios: [null, ['09:00', '19:00'], ['09:00', '19:00'], ['09:00', '19:00'], ['09:00', '19:00'], ['09:00', '19:00'], ['08:00', '14:00']],

@@ -59,7 +59,7 @@
       if (a.status === 'cancelado' || a.status === 'faltou') acts += '<button data-a="confirmado">Reabrir</button>';
       acts += '<a target="_blank" rel="noopener" href="https://wa.me/55' + dig(a.cliente.whatsapp).replace(/^55(?=\d{10,11}$)/, '') + '?text=' + encodeURIComponent('Olá, ' + a.cliente.nome.split(' ')[0] + '! Aqui é do ' + est.nome + '. Seu horário: ' + a.servico + ', ' + DN[dt(a.data).getDay()] + ' ' + a.data.split('-').reverse().slice(0, 2).join('/') + ' às ' + a.hora + '.') + '">WhatsApp</a>';
       return '<div class="ag ' + a.status + '" data-id="' + a.id + '" style="animation-delay:' + i * .05 + 's"><div class="l1"><span class="hora">' + a.hora + '</span><span class="st">' + ST[a.status] + '</span></div><p class="cl">' + esc(a.cliente.nome) + '</p><p class="sv">' + esc(a.servico) + ' · ' + brl(a.preco) + '</p>' +
-        (a.status === 'pendente' && a.sinalInformado ? '<p class="pix">A cliente informou que pagou o sinal de ' + brl(a.sinal) + '. Confira no extrato.</p>' : '') + '<div class="acts">' + acts + '</div></div>';
+        (a.status === 'pendente' && a.sinal ? '<p class="pix">Aguardando o comprovante do sinal de ' + brl(a.sinal) + ' no WhatsApp.</p>' : '') + '<div class="acts">' + acts + '</div></div>';
     }).join('') : '<p class="vazio">Nenhum horário marcado neste dia.</p>';
     $('#lista').querySelectorAll('[data-a]').forEach(function (b) {
       b.onclick = function () { var id = b.closest('.ag').dataset.id, s = b.dataset.a;
@@ -119,13 +119,17 @@
       '<label>Sinal no Pix (R$, 0 = sem sinal)</label><input name="sinal" type="number" value="' + est.sinal + '">' +
       '<label>Tipo da chave Pix</label><select name="tipoChavePix">' + ['telefone', 'cpf', 'cnpj', 'email', 'aleatoria'].map(function (t) { return '<option' + (est.tipoChavePix === t ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select>' +
       campo('chavePix', 'Chave Pix') + campo('titularPix', 'Nome do titular do Pix') + campo('cidadePix', 'Cidade do titular (Pix)') +
+      '<label>Pix copia e cola do seu banco (opcional)</label><textarea name="pixCodigo" placeholder="No app do banco: Pix > Receber > QR Code sem valor > Copiar código">' + esc(est.pixCodigo) + '</textarea>' +
+      '<label>Foto do QR Code do banco (opcional)</label><input type="file" id="qrF" accept="image/*">' + (est.pixQrImg ? '<img src="' + est.pixQrImg + '" style="width:120px;background:#fff;border-radius:8px;padding:6px"><a href="#" class="lk" id="qrX" style="margin:8px 0">Remover foto do QR</a>' : '') +
       '<button class="bt" type="submit" style="margin-top:18px">Salvar alterações</button><button class="bt lin" type="button" id="sair">Sair</button><a href="#" class="lk" id="rest">Restaurar dados da demonstração</a>';
+    $('#qrF').onchange = function () { var f = this.files[0]; if (!f) return; var r = new FileReader(); r.onload = function () { var im = new Image(); im.onload = function () { var c = d.createElement('canvas'), k = Math.min(1, 600 / Math.max(im.width, im.height)); c.width = im.width * k; c.height = im.height * k; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); DB.salvarEstudio({ pixQrImg: c.toDataURL('image/jpeg', .85) }).then(function () { toast('QR do banco salvo'); carregar(); }); }; im.src = r.result; }; r.readAsDataURL(f); };
+    if ($('#qrX')) $('#qrX').onclick = function (e) { e.preventDefault(); DB.salvarEstudio({ pixQrImg: '' }).then(carregar); };
     $('#sair').onclick = function () { DB.sair().then(function () { location.reload(); }); };
     $('#rest').onclick = function (e) { e.preventDefault(); if (confirm('Apagar tudo e voltar aos dados de exemplo?')) DB.restaurarDemo().then(function () { toast('Demonstração restaurada'); carregar(); }); };
   }
   $('#fEst').onsubmit = function (e) {
     e.preventDefault(); var f = e.target, p = {};
-    ['nome', 'profissional', 'titulo', 'bio', 'aviso', 'whatsapp', 'instagram', 'endereco', 'tipoChavePix', 'chavePix', 'titularPix', 'cidadePix'].forEach(function (k) { p[k] = f[k].value.trim(); });
+    ['nome', 'profissional', 'titulo', 'bio', 'aviso', 'whatsapp', 'instagram', 'endereco', 'tipoChavePix', 'chavePix', 'titularPix', 'cidadePix', 'pixCodigo'].forEach(function (k) { p[k] = f[k].value.trim(); });
     ['intervalo', 'diasAgenda', 'tolerancia', 'remarcacao', 'sinal'].forEach(function (k) { p[k] = Math.max(0, +f[k].value || 0); });
     p.intervalo = p.intervalo || 30; p.diasAgenda = p.diasAgenda || 14;
     p.horarios = [0, 1, 2, 3, 4, 5, 6].map(function (i) { return f['hx' + i].checked ? [f['ha' + i].value, f['hf' + i].value] : null; });

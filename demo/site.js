@@ -80,9 +80,11 @@
   function emv(id, v) { v = String(v); return id + (v.length < 10 ? '0' : '') + v.length + v; }
   function crc16(t) { var c = 0xFFFF; for (var i = 0; i < t.length; i++) { c ^= t.charCodeAt(i) << 8; for (var j = 0; j < 8; j++) c = c & 0x8000 ? (c << 1) ^ 0x1021 : c << 1; c &= 0xFFFF; } return ('000' + c.toString(16).toUpperCase()).slice(-4); }
   function chave() { var k = String(est.chavePix || '').trim(), t = est.tipoChavePix; if (t === 'telefone') { var n = dig(k); if (n.length <= 11) n = '55' + n; return '+' + n; } if (t === 'cpf' || t === 'cnpj') return dig(k); return k; }
-  function pix(valor, ref) {
-    var c = emv('00', '01') + emv('26', emv('00', 'br.gov.bcb.pix') + emv('01', chave())) + emv('52', '0000') + emv('53', '986') + emv('54', (+valor).toFixed(2)) + emv('58', 'BR') +
-      emv('59', semAc(est.titularPix || est.nome).slice(0, 25)) + emv('60', semAc(est.cidadePix || 'SALVADOR').slice(0, 15)) + emv('62', emv('05', ref.slice(0, 25))) + '6304';
+  // QR estático sem valor, igual ao "Receber com QR Code" dos bancos. Se a loja colar o copia e cola do banco, usa o do banco.
+  function pixCodigo() {
+    if (String(est.pixCodigo || '').trim().indexOf('000201') === 0) return est.pixCodigo.trim();
+    var c = emv('00', '01') + emv('26', emv('00', 'br.gov.bcb.pix') + emv('01', chave())) + emv('52', '0000') + emv('53', '986') + emv('58', 'BR') +
+      emv('59', semAc(est.titularPix || est.nome).slice(0, 25)) + emv('60', semAc(est.cidadePix || 'SALVADOR').slice(0, 15)) + emv('62', emv('05', '***')) + '6304';
     return c + crc16(c);
   }
   function qrSvg(t) { try { var q = qrcode(0, 'M'); q.addData(t); q.make(); return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); } catch (e) { return ''; } }
@@ -94,7 +96,7 @@
 
   function msgWa(a, pago) {
     return 'https://wa.me/' + dig(est.whatsapp) + '?text=' + encodeURIComponent('Olá! Agendei pelo site:\n' + a.servico + '\n' + dataBR(a.data) + ' às ' + a.hora + '\nNome: ' + a.cliente.nome +
-      (a.sinal ? '\n' + (pago ? 'Já fiz o Pix do sinal de ' + brl(a.sinal) + '. Segue o comprovante.' : 'Vou fazer o Pix do sinal de ' + brl(a.sinal) + '.') : ''));
+      (a.sinal ? '\n' + (pago ? 'Fiz o Pix do sinal de ' + brl(a.sinal) + ', segue o comprovante.' : 'Vou fazer o Pix do sinal de ' + brl(a.sinal) + '.') : ''));
   }
   $('#go').onclick = function () {
     var nm = $('#nm'), wp = $('#wp'), ok = true;
@@ -107,20 +109,25 @@
       .then(function (a) {
         var info = '<div class="kv"><span>Serviço</span><b>' + esc(a.servico) + '</b></div><div class="kv"><span>Quando</span><b>' + dataBR(a.data) + ' às ' + a.hora + '</b></div><div class="kv"><span>Valor</span><b>' + brl(a.preco) + '</b></div>';
         if (a.sinal > 0) {
-          var cod = pix(a.sinal, 'AG' + a.numero);
-          abrir('<h3>Falta só o sinal</h3><p class="sub">Pague ' + brl(a.sinal) + ' no Pix pra garantir o seu horário. O valor é descontado no dia.</p>' + info +
-            '<div class="qr">' + qrSvg(cod) + '</div><div class="cc"><input id="cod" readonly value="' + cod + '"><button id="cp">Copiar</button></div>' +
-            '<button class="cta" id="pg" style="margin-top:16px">Já fiz o Pix</button><a class="cta sec" href="' + msgWa(a, false) + '" target="_blank" rel="noopener">Falar no WhatsApp</a>');
-          $('#cp').onclick = function () { var i = $('#cod'); i.select(); (navigator.clipboard ? navigator.clipboard.writeText(cod) : Promise.reject()).catch(function () { d.execCommand('copy'); }); toast('Código Pix copiado'); };
-          $('#pg').onclick = function () { DB.informarSinal(a.id).then(function () { concluido(a, true); }); };
+          var cod = pixCodigo(), img = est.pixQrImg ? '<img src="' + est.pixQrImg + '" alt="QR Code Pix">' : qrSvg(cod);
+          abrir('<h3>Falta só o sinal</h3><p class="sub">Faça um Pix de <b>' + brl(a.sinal) + '</b> pra garantir o seu horário. O valor é descontado no dia.</p>' + info +
+            '<div class="qr">' + img + '</div>' +
+            '<p class="pxk"><span>Chave Pix</span><b>' + esc(est.chavePix) + '</b><small>' + esc(est.titularPix || est.nome) + '</small></p>' +
+            '<div class="cc"><button id="cpk" class="cta sec" style="margin:0">Copiar chave</button><button id="cpc" class="cta sec" style="margin:0">Copiar Pix copia e cola</button></div>' +
+            '<ol class="pss"><li>Copie a chave ou o código, ou leia o QR Code no app do seu banco.</li><li>Pague <b>' + brl(a.sinal) + '</b> e salve o comprovante.</li><li>Envie o comprovante no WhatsApp do estúdio. Pronto!</li></ol>' +
+            '<a class="cta" id="env" style="margin-top:14px" href="' + msgWa(a, true) + '" target="_blank" rel="noopener">Enviar comprovante no WhatsApp</a>');
+          function copiar(t, ok) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast(ok); }).catch(function () { var i = d.createElement('textarea'); i.value = t; d.body.appendChild(i); i.select(); d.execCommand('copy'); i.remove(); toast(ok); }); }
+          $('#cpk').onclick = function () { copiar(est.chavePix, 'Chave Pix copiada'); };
+          $('#cpc').onclick = function () { copiar(cod, 'Pix copia e cola copiado'); };
+          $('#env').addEventListener('click', function () { setTimeout(function () { concluido(a, true); }, 400); });
         } else concluido(a, false);
         st.h = null; renderHoras(); upd(); btn.disabled = false;
       }).catch(function () { toast('Esse horário acabou de ser preenchido. Escolha outro.'); st.h = null; renderHoras(); upd(); btn.disabled = false; });
   };
   function concluido(a, pago) {
-    abrir('<div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>Horário reservado!</h3><p class="sub">' + (pago ? 'Envie o comprovante no WhatsApp e a ' + esc(est.profissional.split(' ')[0]) + ' confirma o seu horário.' : 'Te esperamos!') + '</p>' +
+    abrir('<div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>Horário reservado!</h3><p class="sub">' + (pago ? 'Assim que a ' + esc(est.profissional.split(' ')[0]) + ' conferir o comprovante, o seu horário fica confirmado.' : 'Te esperamos!') + '</p>' +
       '<div class="kv"><span>Serviço</span><b>' + esc(a.servico) + '</b></div><div class="kv"><span>Quando</span><b>' + dataBR(a.data) + ' às ' + a.hora + '</b></div>' +
-      '<a class="cta" style="margin-top:18px" href="' + msgWa(a, pago) + '" target="_blank" rel="noopener">Enviar no WhatsApp</a><button class="cta sec" id="fc">Fechar</button>');
+      (pago ? '' : '<a class="cta" style="margin-top:18px" href="' + msgWa(a, false) + '" target="_blank" rel="noopener">Avisar no WhatsApp</a>') + '<button class="cta sec" id="fc" style="margin-top:14px">Fechar</button>');
     $('#fc').onclick = fechar;
   }
 
